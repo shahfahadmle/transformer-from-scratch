@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pyc
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Dataset caches and generated data
+data/**/cache/
+data/**/*.arrow
+data/**/state.json
+data/**/dataset_info.json
+data/**/dataset_dict.json
+dataset/
+datasets/
+.cache/
+huggingface/
+
+# Training outputs
+checkpoints/
+runs/
+logs/
+wandb/
+lightning_logs/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.tflite
+
+# Environment and secrets
+.env
+.env.*
+*.local
+*.key
+*.pem
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
