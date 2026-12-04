@@ -17,4 +17,15 @@ def collate_batch(batch:list[dict],pad_id:int)->dict:
         'input_ids':pad_sequences(source_seqs,pad_id),
         'target_ids':pad_sequences(target_seqs,pad_id)
     }
-        
+
+batch = [
+    {
+        "input_ids": [2, 10, 3],
+        "target_ids": [2, 20, 21, 22, 3]
+    },
+    {
+        "input_ids": [2, 11, 12, 13, 3],
+        "target_ids": [2, 23, 3]
+    }
+]
+print(collate_batch(batch,pad_id=0))

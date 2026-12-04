@@ -2,14 +2,17 @@ from tokenizers import Tokenizer
 
 MAX_LEN=128
 tokenizer=Tokenizer.from_file('tokenization/bpe_en_ur.json')
+sos_token="<SOS>"
+eos_token="<EOS>"
+pad_token="<PAD>"
+eos_id=tokenizer.token_to_id(eos_token)
+sos_id=tokenizer.token_to_id(sos_token)
+pad_id=tokenizer.token_to_id(pad_token)
 
-eos_id=tokenizer.token_to_id('<EOS>')
-sos_id=tokenizer.token_to_id('<SOS>')
 
 
 
-
-assert sos_id is not None and eos_id is not None,"EOS and SOS canot be None"
+assert sos_id is not None and eos_id is not None and pad_token is not None,"EOS ,PAD and SOS canot be None"
 
 def encode_sent(sample:str)->list:
 
@@ -32,5 +35,9 @@ def apply_dataset(sample:str)->dict:
 
     }
 
+print('Tokenizer initiallized successfully')
+print(f"SOS ID:{sos_id}")
+print(f"EOS ID:{eos_id}")
+print(f"PAD ID:{pad_id}")
 
     
