@@ -7,22 +7,24 @@ def batch_iterator(batch_size=1000):
         batch=dataset['train'][i:i+batch_size]
         yield batch['en']+batch['ur']
 
-tokenizer=Tokenizer(models.BPE(unk_token='<unk>'))
+tokenizer=Tokenizer(models.BPE(unk_token='<UNK>'))
 tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
 tokenizer.decoder = decoders.ByteLevel()
+tokenizer.encode()
 
 trainer= trainers.BpeTrainer(vocab_size=20000,
     min_frequency=2,
-    special_tokens=["<pad>", "<unk>", "<s>", "</s>"],
+    special_tokens=["<PAD>", "<UNK>", "<SOS>", "<EOS>"],
     initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+    
 )
 tokenizer.train_from_iterator(batch_iterator(), trainer=trainer)
 
 tokenizer.post_processor = processors.TemplateProcessing(
-    single="<s> $A </s>",
+    single="<SOS> $A <EOS>",
     special_tokens=[
-        ("<s>", tokenizer.token_to_id("<s>")),
-        ("</s>", tokenizer.token_to_id("</s>")),
+        ("<SOS>", tokenizer.token_to_id("<SOS>")),
+        ("<EOS>", tokenizer.token_to_id("<EOS>")),
     ],
 )
 

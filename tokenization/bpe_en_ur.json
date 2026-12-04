@@ -5,7 +5,7 @@
   "added_tokens": [
     {
       "id": 0,
-      "content": "<pad>",
+      "content": "<PAD>",
       "single_word": false,
       "lstrip": false,
       "rstrip": false,
@@ -14,7 +14,7 @@
     },
     {
       "id": 1,
-      "content": "<unk>",
+      "content": "<UNK>",
       "single_word": false,
       "lstrip": false,
       "rstrip": false,
@@ -23,7 +23,7 @@
     },
     {
       "id": 2,
-      "content": "<s>",
+      "content": "<SOS>",
       "single_word": false,
       "lstrip": false,
       "rstrip": false,
@@ -32,7 +32,7 @@
     },
     {
       "id": 3,
-      "content": "</s>",
+      "content": "<EOS>",
       "single_word": false,
       "lstrip": false,
       "rstrip": false,
@@ -52,7 +52,7 @@
     "single": [
       {
         "SpecialToken": {
-          "id": "<s>",
+          "id": "<SOS>",
           "type_id": 0
         }
       },
@@ -64,7 +64,7 @@
       },
       {
         "SpecialToken": {
-          "id": "</s>",
+          "id": "<EOS>",
           "type_id": 0
         }
       }
@@ -84,22 +84,22 @@
       }
     ],
     "special_tokens": {
-      "</s>": {
-        "id": "</s>",
+      "<EOS>": {
+        "id": "<EOS>",
         "ids": [
           3
         ],
         "tokens": [
-          "</s>"
+          "<EOS>"
         ]
       },
-      "<s>": {
-        "id": "<s>",
+      "<SOS>": {
+        "id": "<SOS>",
         "ids": [
           2
         ],
         "tokens": [
-          "<s>"
+          "<SOS>"
         ]
       }
     }
@@ -113,17 +113,17 @@
   "model": {
     "type": "BPE",
     "dropout": null,
-    "unk_token": "<unk>",
+    "unk_token": "<UNK>",
     "continuing_subword_prefix": null,
     "end_of_word_suffix": null,
     "fuse_unk": false,
     "byte_fallback": false,
     "ignore_merges": false,
     "vocab": {
-      "<pad>": 0,
-      "<unk>": 1,
-      "<s>": 2,
-      "</s>": 3,
+      "<PAD>": 0,
+      "<UNK>": 1,
+      "<SOS>": 2,
+      "<EOS>": 3,
       "!": 4,
       "\"": 5,
       "#": 6,
