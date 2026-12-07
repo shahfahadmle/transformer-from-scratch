@@ -15,7 +15,5 @@ class TranslationDataset(Dataset):
         assert input_ids.ndim==1 and target_ids.ndim==1,"input and target ids can be multu dim"
         return {"input_ids":input_ids,"target_ids":target_ids}
 
-dataset=load_from_disk('data/encoded/train')
-print("loaded_dataset")
-TD=TranslationDataset(dataset=dataset)
+
 
