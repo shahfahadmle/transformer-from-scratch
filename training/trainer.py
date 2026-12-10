@@ -3,12 +3,15 @@ from tokenization.seq_builder import pad_id
 import torch
 
 class Trainer:
-    def __init__(self, model, optimizer, loss_fn, device):
+    def __init__(self, model, optimizer, loss_fn,schedular, device,max_grad_norm=1.0):
         self.model = model.to(device)
         self.optimizer = optimizer
         self.loss_fn = loss_fn
         self.device = device
-
+        self.schedular=schedular
+        self.max_grad_norm=max_grad_norm
+        if max_grad_norm<=0:
+            raise ValueError("Max grad norm must not be negative")
     def _forward_batch(self, batch):
         input_ids = batch["input_ids"].to(self.device)
         target_ids = batch["target_ids"].to(self.device)
@@ -30,11 +33,13 @@ class Trainer:
 
     def train_step(self, batch):
         self.model.train()
-        self.optimizer.zero_grad()
+        self.optimizer.zero_grad(set_to_none=True)
 
         loss, _ = self._forward_batch(batch)
+        torch.nn.utils.clip_grad_norm_(model.parameters(),max_norm=self.max_grad_norm)
         loss.backward()
         self.optimizer.step()
+        self.schedular.step()
 
         return loss.item()
 
